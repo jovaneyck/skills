@@ -1,0 +1,10 @@
+# Local skill install artifacts (source of truth lives in skills/)
+.agents/skills/
+.claude/skills/
+
+# Dependencies / tooling
+node_modules/
+.DS_Store
+
+# Private / non-publishable example artifacts (see README)
+private/

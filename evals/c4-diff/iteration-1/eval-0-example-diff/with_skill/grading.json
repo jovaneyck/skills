@@ -1,0 +1,48 @@
+{
+    "eval_id": 0,
+    "eval_name": "example-order-processing-diff",
+    "run": "with_skill",
+    "expectations": [
+        {
+            "text": "All three artifacts (before/after/diff) are written",
+            "passed": true,
+            "evidence": "before/after/diff.component.md all present in outputs/"
+        },
+        {
+            "text": "Diff captures all three states: +InventoryService, -NotificationService, ~OrderService",
+            "passed": true,
+            "evidence": "diff.component.md nodes and styles cover added/removed/changed"
+        },
+        {
+            "text": "Accessibility label prefixes [+]/[-]/[~] used on changed nodes",
+            "passed": true,
+            "evidence": "'[~] OrderService', '[+] InventoryService', '[-] NotificationService'"
+        },
+        {
+            "text": "Color overlay uses the skill's exact hex palette (#e6ffed/#ffeef0/#fff5b1)",
+            "passed": true,
+            "evidence": "UpdateElementStyle uses #e6ffed, #ffeef0, #fff5b1"
+        },
+        {
+            "text": "Commit provenance (short sha + subject + author + date) present in heading",
+            "passed": true,
+            "evidence": "Base/Head lines include author 'Jo Van Eyck' and date 2026-07-14"
+        },
+        {
+            "text": "Evidence section cites file path + symbol per changed element",
+            "passed": true,
+            "evidence": "Evidence bullets cite example/src/*.ts and this.inventory.reserve(order) etc."
+        },
+        {
+            "text": "Shared data model (Order) excluded from components",
+            "passed": true,
+            "evidence": "Order not rendered as a component"
+        },
+        {
+            "text": "Legend present",
+            "passed": true,
+            "evidence": "Legend line with 🟢🔴🟠⚪"
+        }
+    ],
+    "score": "8/8"
+}

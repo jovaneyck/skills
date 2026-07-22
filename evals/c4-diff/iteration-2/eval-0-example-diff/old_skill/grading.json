@@ -1,0 +1,38 @@
+{
+    "eval_id": 0,
+    "eval_name": "example-order-processing-diff",
+    "run": "old_skill (iteration-2, pre-change snapshot)",
+    "expectations": [
+        {
+            "text": "before/after omit the color legend (single-state snapshots)",
+            "passed": true,
+            "evidence": "Omitted, but the run flagged this as an ambiguity it had to resolve itself (template said 'each artifact')"
+        },
+        {
+            "text": "before snapshot omits the Head-only metadata line",
+            "passed": false,
+            "evidence": "before.component.md carries both **Base:** and **Head:** lines"
+        },
+        {
+            "text": "Shared data model (Order) excluded AND the exclusion is stated per the new rule",
+            "passed": true,
+            "evidence": "Excluded, but run notes 'skill never explicitly says to drop data/DTO types ... followed the precedent'"
+        },
+        {
+            "text": "Sequence/order change is not drawn as structural; noted in one summary line",
+            "passed": true,
+            "evidence": "Not drawn (no explicit skill guidance; agent handled it)"
+        },
+        {
+            "text": "Inline edge evidence uses the relationship technology slot",
+            "passed": true,
+            "evidence": "Rel(..., \"placeOrder\") present (agent's own choice; not skill-driven)"
+        },
+        {
+            "text": "Agent hit no ambiguity requiring guesswork",
+            "passed": false,
+            "evidence": "run reported 3 ambiguities: legend placement, DTO exclusion, output dir"
+        }
+    ],
+    "score": "4/6"
+}

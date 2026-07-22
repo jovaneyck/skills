@@ -1,0 +1,13 @@
+{
+    "eval_id": 0,
+    "eval_name": "example-order-processing-diff",
+    "prompt": "Generate before/after/diff C4 component diagrams for the change between commits 08da9df and 03363a5 in the example/ order-processing codebase.",
+    "assertions": [
+        "before/after omit the color legend (single-state snapshots)",
+        "before snapshot omits the Head-only metadata line",
+        "Shared data model (Order) excluded AND stated per the new rule",
+        "Sequence/order change not drawn as structural; noted in one summary line",
+        "Inline edge evidence uses the relationship technology slot",
+        "Agent hit no ambiguity requiring guesswork"
+    ]
+}

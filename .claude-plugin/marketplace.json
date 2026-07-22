@@ -1,0 +1,23 @@
+{
+  "name": "jovaneyck",
+  "owner": {
+    "name": "Jo Van Eyck"
+  },
+  "description": "Jo Van Eyck's agent skills, as installable Claude Code plugins.",
+  "plugins": [
+    {
+      "name": "jovaneyck-skills",
+      "source": "./",
+      "description": "Jo Van Eyck's agent skills for agentic engineering.",
+      "category": "engineering",
+      "keywords": [
+        "c4",
+        "architecture",
+        "diagrams",
+        "mermaid",
+        "code-review",
+        "skills"
+      ]
+    }
+  ]
+}

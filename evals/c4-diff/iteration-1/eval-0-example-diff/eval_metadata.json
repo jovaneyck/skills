@@ -1,0 +1,6 @@
+{
+    "eval_id": 0,
+    "eval_name": "example-order-processing-diff",
+    "prompt": "Generate before/after/diff C4 component diagrams for the change between commits 08da9df and 03363a5 in the example/ order-processing codebase. Write the three artifacts (before.component.md, after.component.md, diff.component.md).",
+    "assertions": []
+}

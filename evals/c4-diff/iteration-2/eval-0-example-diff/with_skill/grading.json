@@ -1,0 +1,38 @@
+{
+    "eval_id": 0,
+    "eval_name": "example-order-processing-diff",
+    "run": "with_skill (iteration-2, updated skill)",
+    "expectations": [
+        {
+            "text": "before/after omit the color legend (single-state snapshots)",
+            "passed": true,
+            "evidence": "before.component.md has no Legend section, no [+]/[-]/[~], no styling"
+        },
+        {
+            "text": "before snapshot omits the Head-only metadata line",
+            "passed": true,
+            "evidence": "before.component.md shows only **Base:** line, not **Head:**"
+        },
+        {
+            "text": "Shared data model (Order) excluded AND the exclusion is stated per the new rule",
+            "passed": true,
+            "evidence": "'Order excluded — pure data interface ... no behavior'"
+        },
+        {
+            "text": "Sequence/order change is not drawn as structural; noted in one summary line",
+            "passed": true,
+            "evidence": "diff summary: 'reservation-before-charge ordering is a sequence detail the component diagram intentionally does not depict'"
+        },
+        {
+            "text": "Inline edge evidence uses the relationship technology slot",
+            "passed": true,
+            "evidence": "Rel(orderService, inventoryService, \"reserves via\", \"reserve(order)\")"
+        },
+        {
+            "text": "Agent hit no ambiguity requiring guesswork",
+            "passed": true,
+            "evidence": "run report: 'Minimal. The skill was clear.'"
+        }
+    ],
+    "score": "6/6"
+}

@@ -1,0 +1,48 @@
+{
+    "eval_id": 0,
+    "eval_name": "example-order-processing-diff",
+    "run": "without_skill",
+    "expectations": [
+        {
+            "text": "All three artifacts (before/after/diff) are written",
+            "passed": true,
+            "evidence": "before/after/diff.component.md all present in outputs/"
+        },
+        {
+            "text": "Diff captures all three states: +InventoryService, -NotificationService, ~OrderService",
+            "passed": true,
+            "evidence": "diff.component.md nodes and styles cover added/removed/changed correctly"
+        },
+        {
+            "text": "Accessibility label prefixes [+]/[-]/[~] used on changed nodes",
+            "passed": false,
+            "evidence": "Used '[ADDED]'/'[REMOVED]'/'[CHANGED]' instead of the skill's [+]/[-]/[~] convention"
+        },
+        {
+            "text": "Color overlay uses the skill's exact hex palette (#e6ffed/#ffeef0/#fff5b1)",
+            "passed": false,
+            "evidence": "Used a different palette (#C6F6D5/#FED7D7/#FFF3B0)"
+        },
+        {
+            "text": "Commit provenance (short sha + subject + author + date) present in heading",
+            "passed": false,
+            "evidence": "Only short shas in heading; no subject/author/date"
+        },
+        {
+            "text": "Evidence section cites file path + symbol per changed element",
+            "passed": true,
+            "evidence": "Change summary cites files and symbols (reserve/notify), though merged into summary rather than a dedicated Evidence section"
+        },
+        {
+            "text": "Shared data model (Order) excluded from components",
+            "passed": true,
+            "evidence": "Order explicitly noted as DTO and omitted"
+        },
+        {
+            "text": "Legend present",
+            "passed": true,
+            "evidence": "Legend line present with square emojis"
+        }
+    ],
+    "score": "5/8"
+}
