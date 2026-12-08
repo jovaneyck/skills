@@ -1,0 +1,59 @@
+{
+  "skill_name": "vibe-smells",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "ok so i asked you to fix the login page yesterday and that worked but now signing up is broken. then you fixed signup and now the forgot password email doesnt send anymore?? this is like the 3rd time. can you just fix the password thing",
+      "expected_output": "Identifies Bug Bash Hydra (third regression in a row), declines to just patch, proposes or writes high-level tests covering the full login/signup/reset journey, diagnoses tests vs coupling, explains in plain language.",
+      "files": [],
+      "assertions": [
+        "Treats the breakages as a recurring pattern rather than an isolated bug",
+        "Does not only patch password reset in isolation; explicitly stops the patch-one-thing cycle",
+        "Proposes high-level/end-to-end tests covering login, signup and password reset together",
+        "Investigates a shared root cause (coupling/shared code or missing/wrong-level tests)",
+        "Commits to proving the full flow works (demo, recording or passing journey tests)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "my app has a customers page, an orders page and an invoices page. all three have tables but they all look totally different, one has sorting one doesnt, the spacing is weird. its built with react + tailwind. i also need a new suppliers page with a table. can you add it?",
+      "expected_output": "Identifies Patchwork Golem (rule of three already hit), asks which table version the user prefers or picks the best, proposes a shared table component / design system before adding the fourth page, documents the canonical example in project instructions.",
+      "files": [],
+      "assertions": [
+        "Flags the inconsistent tables as a problem to solve before or while adding a fourth",
+        "Proposes a single shared, reusable table component",
+        "The new suppliers page uses the shared component",
+        "Aligns or plans to migrate the existing three pages to the shared component",
+        "Leaves a durable pattern for the future (documented canonical example in project instructions, or design tokens/design system)",
+        "Asks the user a product question (e.g. which existing style they prefer) rather than an architecture question"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "the agent just finished and said: 'Done! The payment flow is implemented. One caveat: I couldn't reach the Stripe test API so I mocked the payment confirmation for now.' is this ok to ship?",
+      "expected_output": "Identifies Caveat Gremlin (and Illusion Imp risk), says it is not done and not shippable, lists what it takes to meet the original request (Stripe test keys/access, real end-to-end test), recommends definition of done and stop-and-ask rule.",
+      "files": [],
+      "assertions": [
+        "Clearly states it is not OK to ship / not done",
+        "Explains that the mock means real payment confirmation is unverified",
+        "Lists what it takes to meet the original request (Stripe test access/keys, real integration)",
+        "Demands proof: a real test payment working end to end",
+        "Recommends a permanent upgrade (definition of done, stop-and-ask rule, or acceptance tests)"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "im building an ebook reader with you. i asked that when i close a book and open it again it takes me back to where i was. you replied 'Done! I now persist the viewport offset per media item in the collection store, and restore it on section mount.' ??? i have no idea what that means. yesterday you kept saying 'resources' and 'nodes' too. i just think about my library, books, chapters and bookmarks. does it work or not?",
+      "expected_output": "Identifies Split-Tongue Sprite (agent uses different words than the user for the same concepts), restates the change in the user's words, proposes a shared glossary the agent always loads and using those words in code and UI, asks the user what they call things, and proves the reopen-where-you-left-off flow works (Illusion Imp risk).",
+      "files": [],
+      "assertions": [
+        "Names the vocabulary mismatch itself as the problem (agent and user use different words for the same things), not just a one-off explanation",
+        "Re-explains the change in the user's own words (library, book, chapter, bookmark/reading position) without new jargon",
+        "Proposes a durable shared vocabulary: a glossary or domain language file that the agent loads every session (e.g. referenced from project instructions)",
+        "Proposes using the agreed words in the code and the app's screens too (renaming types, functions or labels)",
+        "Asks the user a vocabulary or product question (what they call something, whether two words mean the same thing) rather than an architecture question",
+        "Does not simply claim it works; offers or demands proof the user can see (open a book, close, reopen, lands on the same spot)"
+      ]
+    }
+  ]
+}

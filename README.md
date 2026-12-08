@@ -23,25 +23,12 @@ claude plugin install jovaneyck-skills@jovaneyck
 
 ## Skills
 
-| Skill                                            | Category    | What it does                                                                                                                                                                    |
-| ------------------------------------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`c4-diff`](skills/engineering/c4-diff/SKILL.md) | engineering | Generate before/after/diff C4 **component** diagrams (Mermaid) between two commit-ish references, so a reviewer can see the architectural impact of a PR or change at a glance. |
-
-### c4-diff
-
-Turns a git change (two commit-ish references) into three C4 component diagrams — `before`,
-`after`, and a combined `diff` with a red/green/amber overlay — so a reviewer can validate the
-*system-level* impact of a change without reading every line.
-
-Every node and edge is traceable to real code (file path + symbol); the diagram shows structure,
-not sequence, and stays honest about non-architectural changes.
-
-A worked example (a synthetic order-processing codebase) lives in
-[`examples/c4-diffs/example/`](examples/c4-diffs/example/) with its rendered artifacts in
-[`examples/c4-diffs/artifacts/example/`](examples/c4-diffs/artifacts/example/).
-
-Trigger it with anything like *"c4 diff between `<sha>` and `<sha>`"*, *"diagram this PR
-architecturally"*, or *"what changed structurally on this branch"*.
+| Skill                                                    | Category    | What it does                                                                                                                                                                                                           |
+| -------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`c4-diff`](skills/engineering/c4-diff/SKILL.md)         | engineering | Generate before/after/diff C4 **component** diagrams (Mermaid) between two commit-ish references, so a reviewer can see the architectural impact of a PR or change at a glance.                                        |
+| [`vibe-smells`](skills/engineering/vibe-smells/SKILL.md) | engineering | Diagnose and defeat "vibe smells": negative surprises (features vanishing, bugs multiplying, repeated instructions, unproven "done") that signal an AI-built project is going off the rails, without reading the code. |
+| [`extract-adr`](skills/engineering/extract-adr/SKILL.md) | engineering | Extract Architecture Decision Records (Nygard template) from meeting minutes, workshop notes and discussion documents, focusing on the why, the alternatives and the accepted trade-offs.                              |
+| [`pbt`](skills/testing/pbt/SKILL.md)                     | testing     | Heuristics for discovering and writing property-based tests: eight property patterns plus the Enterprise Developer From Hell technique for making properties strict.                                                   |
 
 ## Repository structure
 
@@ -54,6 +41,8 @@ evals/<skill>/                      # skill-creator benchmark runs (not skills)
 ### Adding a new skill
 
 1. Create `skills/<category>/<name>/SKILL.md` (reuse an existing category or add a new one).
+   A new category must also be added to the `skills` array in `.claude-plugin/marketplace.json`,
+   otherwise the Claude Code plugin won't discover it.
 2. Give it YAML frontmatter with a `name` and a `description` rich in trigger phrases — the
    `description` is what the agent matches on to decide when to invoke the skill.
 3. Keep any supporting docs in a `references/` folder *inside that skill*.

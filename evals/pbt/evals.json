@@ -1,0 +1,47 @@
+{
+  "skill_name": "pbt",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I've got a RomanNumeral.ToRoman(int) and RomanNumeral.FromRoman(string) in C#. Write some FsCheck property tests for them, I can't really think of good properties.",
+      "expected_output": "A property table covering round-trip (pattern 2), an oracle or easy-to-verify check, and a 'throw everything at it' test that feeds FromRoman arbitrary strings, allowing only documented exceptions. Includes EDFH reasoning.",
+      "files": [],
+      "expectations": [
+        "Includes a round-trip property FromRoman(ToRoman(n)) == n over the valid domain (1..3999)",
+        "Includes a robustness test feeding FromRoman arbitrary/unconstrained strings (incl. null or garbage) that allows only explicitly listed documented exceptions",
+        "Includes a robustness test for ToRoman with out-of-range ints (<=0, >3999, MinValue/MaxValue) asserting only a documented exception type",
+        "Includes at least one correctness property beyond round-trip (e.g. output alphabet/canonical form, additive/oracle, monotonic length, no 4 repeated chars)",
+        "Explains why properties are needed together / that round-trip alone is satisfiable by a cheat implementation (EDFH-style reasoning)",
+        "Uses domain-constrained generators (e.g. Gen.Choose(1,3999)) rather than filtering with preconditions that discard most inputs"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Add property-based tests with hypothesis for our slugify(text: str) -> str function.",
+      "expected_output": "Idempotence (slugify(slugify(x)) == slugify(x)), output invariants (only allowed chars, no leading/trailing dashes), and a robustness test using full unicode text that asserts it never raises.",
+      "files": [],
+      "expectations": [
+        "Includes an idempotence property slugify(slugify(x)) == slugify(x)",
+        "Includes an output-alphabet invariant (only [a-z0-9-])",
+        "Includes invariants on dash structure (no leading/trailing dash, no consecutive dashes)",
+        "Includes a never-raises robustness test using full-unicode text (st.text() without restricting alphabet), including control chars/surrogates/emoji",
+        "Includes at least one property that defeats the 'always return empty string' cheat (e.g. alphanumeric ASCII input yields non-empty output / preserves alnum content)",
+        "Tests were actually executed and reported passing (or failures reported)"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We wrote a custom LRU cache in TypeScript. How would you property test it with fast-check?",
+      "expected_output": "Model-based test against a simple Map plus an eviction list (pattern 7), capacity invariant (pattern 3), and a random command-sequence robustness check (pattern 8).",
+      "files": [],
+      "expectations": [
+        "Includes a model-based test comparing LruCache against a simple reference model over random command sequences (fc.commands or a hand-rolled command array)",
+        "Includes a capacity invariant: size never exceeds capacity",
+        "Checks eviction order specifically: the least recently used key (taking get() into account) is the one evicted",
+        "Includes a robustness check for odd inputs (capacity 0/negative/NaN, or arbitrary keys like NaN/-0/objects) asserting no unexpected crash or documented error",
+        "Includes a get-after-set / round-trip style property",
+        "Explains which property catches which kind of bug or why multiple properties are combined"
+      ]
+    }
+  ]
+}

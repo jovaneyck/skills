@@ -8,6 +8,7 @@
     {
       "name": "jovaneyck-skills",
       "source": "./",
+      "strict": false,
       "description": "Jo Van Eyck's agent skills for agentic engineering.",
       "category": "engineering",
       "keywords": [
@@ -16,7 +17,15 @@
         "diagrams",
         "mermaid",
         "code-review",
+        "property-based-testing",
+        "testing",
+        "vibe-coding",
+        "agentic-engineering",
         "skills"
+      ],
+      "skills": [
+        "./skills/engineering/",
+        "./skills/testing/"
       ]
     }
   ]
