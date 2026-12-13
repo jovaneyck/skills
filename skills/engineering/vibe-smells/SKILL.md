@@ -7,7 +7,7 @@ description: Diagnose and defeat "vibe smells", the negative surprises that sign
 
 Code smells help engineers recognize structural problems by looking at code. **Vibe smells** help anyone recognize those problems when nobody is reading the code anymore. Each smell is a **negative surprise**: something happened that the user didn't expect, and it wasn't good. That surprise is a diagnostic signal, and the starting point for improving the system that produced it.
 
-The smells are catalogued as a **bestiary** of monsters. Each monster represents an *observable symptom*, never an internal cause, so a nontechnical user can recognize it. Each one comes with a simple **Shu rule** (a beginner-level reflex, from Shu-Ha-Ri) for the user, and a technical playbook for you, the agent.
+The smells are catalogued as a **bestiary** of monsters. Each monster represents an *observable symptom*, never an internal cause, so a nontechnical user can recognize it. Each one comes with a simple **Shu rule** (a beginner-level reflex, from Shu-Ha-Ri) for the user, and a technical playbook for you, the agent. The illustrated bestiary for users lives at https://jovaneyck.github.io/skills/vibe-smells/.
 
 ## Why this matters
 
