@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "vibe-smells", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "8765", "--directory", "site/vibe-smells"], "port": 8765 }
+  ]
+}
