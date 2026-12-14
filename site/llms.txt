@@ -1,0 +1,24 @@
+# Vibe Smell Bestiary
+
+> A field guide to the warning signs that show up when you build software by chatting with an AI coding agent.
+
+The bestiary is a catalog of ten "vibe smells": negative surprises that signal an AI-built project, or the agent building it, is going off the rails. It is written for people who build apps with AI and don't read the code, though developers who review AI-assisted work will recognize the patterns too. Each smell is drawn as a monster card in one of four families: Product (the app itself gets worse), Agent (the AI's behavior or reporting is off), Growing Pains (the app gets harder to change as it grows) and Process (the way you work with the AI leaks).
+
+The page reads top to bottom: what a vibe smell is, the four-step loop (encounter, identify, defeat, upgrade), the catalog of cards, and the companion skill pack published on skills.sh. Every card entry gives the monster's behavior, an example of what you'll see, the steps to defeat it, a sentence to say to your AI, and which other monster it is easily confused with. Each card has its own anchor, for example `vibe-smells/#token-dragon`.
+
+## Pages
+
+- [Vibe Smell Bestiary](vibe-smells/): the full field guide and catalog
+
+## Cards
+
+- [Feature Gobbler](vibe-smells/#feature-gobbler): Product
+- [Mud Golem](vibe-smells/#mud-golem): Product
+- [Token Dragon](vibe-smells/#token-dragon): Agent
+- [Caveat Gremlin](vibe-smells/#caveat-gremlin): Agent
+- [Illusion Imp](vibe-smells/#illusion-imp): Agent
+- [Split-Tongue Sprite](vibe-smells/#split-tongue-sprite): Agent
+- [Bug Bash Hydra](vibe-smells/#bug-bash-hydra): Growing Pains
+- [Tanglewood Ent](vibe-smells/#tanglewood-ent): Growing Pains
+- [Patchwork Golem](vibe-smells/#patchwork-golem): Growing Pains
+- [Déjà Vu Goldfish](vibe-smells/#deja-vu-goldfish): Process
