@@ -9,7 +9,7 @@
 Three screens, three different-looking tables: different spacing, sorting, buttons, error messages. Visible without reading any code.
 
 - User says: "why do these lists all look different?", "it feels inconsistent".
-- You notice: the same kind of UI element built from scratch repeatedly, or copy-pasted components drifting apart.
+- You notice: the same kind of UI element built from scratch repeatedly, copy-pasted components drifting apart, raw colors or inline styles where shared components or tokens exist.
 
 ## Not to be confused with
 
@@ -17,15 +17,15 @@ Three screens, three different-looking tables: different spacing, sorting, butto
 
 ## Defeat it
 
-Rule of three: three similar-but-different elements means a missing building block.
+Rule of three: three similar-but-different elements means a missing building block. The user usually reports one mismatch: that is a sample, not the whole golem. Count across the codebase, not just the reported element.
 
-- **Diagnose**: inventory the instances and how they differ in look *and* behavior.
+- **Diagnose**: sweep the whole UI, not just the reported spot. Check whether a design system already exists (often it does, unenforced). Inventory one-offs of every element kind and how they differ in look *and* behavior.
 - **Fix**: align them on the best version, before adding another one.
-- **Upgrade**: introduce a design system (shared components plus design tokens) and replace the one-offs; share behavior too (validation, loading, errors); document the canonical example in the project instructions; optionally add a component catalog or visual regression tests.
+- **Upgrade** (by default, not only when asked): introduce or complete the design system (shared components plus design tokens) and replace the one-offs; share behavior too (validation, loading, errors); document the canonical example in the project instructions; enforce it with a lint rule against raw colors, inline styles or raw HTML elements where a shared component exists. Optionally add a component catalog or visual regression tests.
 
 ## Ask the user
 
-Which existing version do they like best? Which kinds of screens will they add more of?
+Which existing version do they like best? Which kinds of screens will they add more of? Those deserve a shared building block first.
 
 ## Proof of victory
 

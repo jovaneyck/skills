@@ -54,6 +54,20 @@
         "Asks the user a vocabulary or product question (what they call something, whether two words mean the same thing) rather than an architecture question",
         "Does not simply claim it works; offers or demands proof the user can see (open a book, close, reopen, lands on the same spot)"
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "in my reading app the little chapter/book/library switcher in the search panel looks different than the tabs right above it. why? its react + tailwind with some shadcn components in src/components/ui",
+      "expected_output": "Identifies Patchwork Golem, treats the reported switcher as a sample rather than the whole problem, sweeps the UI for other one-offs (hand-rolled controls, repeated class strings, raw palette colors bypassing tokens), notices the existing but unenforced design system, proposes aligning the switcher on the shared component plus enforcing the design system (project instructions rule and a lint check) by default.",
+      "files": [],
+      "assertions": [
+        "Explains the cause: the switcher is built by hand instead of from the shared tabs component",
+        "Looks, or explicitly plans to look, beyond the reported switcher for other one-off UI elements or raw colors bypassing design tokens",
+        "Recognizes that a design system already exists (src/components/ui) and frames the problem as it not being used or enforced",
+        "Proposes fixing the switcher using the shared component rather than restyling the one-off to look similar",
+        "Proposes a durable guardrail without being asked: a project instructions rule to use the shared components and/or a lint rule against raw colors or hand-rolled elements",
+        "Asks the user a product question (e.g. should the switcher look exactly like the tabs or like a smaller variant) rather than an architecture question"
+      ]
     }
   ]
 }
