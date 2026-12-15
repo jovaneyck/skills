@@ -20,7 +20,10 @@ The user talks about their domain in their own words, and the agent answers in d
 
 - **Diagnose**: list the domain terms in play and map the user's word to the agent's word and to what the code and UI use. Flag synonyms (two words, one concept) and homonyms (one word, two concepts).
 - **Fix**: adopt the user's words, or agree on a better one together, and restate the current task in those terms.
-- **Upgrade**: write a short glossary (the **ubiquitous language**, from Domain-Driven Design) in a place the agent always loads, e.g. a `GLOSSARY.md` / `CONTEXT.md` referenced from AGENTS.md / CLAUDE.md, with one line per term and the terms to avoid. Grill the user on terms before big features (e.g. Matt Pocock's `/grill-with-docs` skill: interview until every term is pinned down, then write it down). Push the language into the code: name types, functions, tables, routes and UI labels after the glossary terms, and rename stragglers. Optionally add a lint or grep check for banned synonyms.
+- **Upgrade**: pin the **ubiquitous language** (from Domain-Driven Design) in layers, cheapest first:
+  - Push it into the code: name types, functions, tables, routes and UI labels after the agreed terms, and rename stragglers. Agents copy the names they see.
+  - Enforce it: a lint or grep check in CI that rejects banned synonyms.
+  - Write it down: a short glossary (e.g. `GLOSSARY.md` / `CONTEXT.md` referenced from AGENTS.md / CLAUDE.md), one line per term plus the terms to avoid, for nuance a check can't hold.
 
 ## Ask the user
 

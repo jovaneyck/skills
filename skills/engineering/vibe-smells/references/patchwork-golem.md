@@ -21,11 +21,11 @@ Rule of three: three similar-but-different elements means a missing building blo
 
 - **Diagnose**: sweep the whole UI, not just the reported spot. Check whether a design system already exists (often it does, unenforced). Inventory one-offs of every element kind and how they differ in look *and* behavior.
 - **Fix**: align them on the best version, before adding another one.
-- **Upgrade** (by default, not only when asked): introduce or complete the design system (shared components plus design tokens) and replace the one-offs; share behavior too (validation, loading, errors); document the canonical example in the project instructions; enforce it with a lint rule against raw colors, inline styles or raw HTML elements where a shared component exists. Optionally add a component catalog or visual regression tests.
+- **Upgrade** (by default, not only when asked): introduce or complete the design system (shared components plus design tokens), share behavior too (validation, loading, errors), and replace *every* one-off: agents copy whatever is there, so a single leftover is a template for the next stranger. Enforce it with a lint rule against raw colors, inline styles or raw HTML elements where a shared component exists. Optionally add a component catalog or visual regression tests.
 
 ## Ask the user
 
-Which existing version do they like best? Which kinds of screens will they add more of? Those deserve a shared building block first.
+Which existing version do they like best? Which kinds of screens will they add more of? Those deserve a shared building block first. Provide visuals to aid them in the coice whenever possible.
 
 ## Proof of victory
 

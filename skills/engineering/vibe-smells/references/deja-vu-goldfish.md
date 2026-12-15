@@ -19,7 +19,7 @@ The user keeps re-explaining the same thing: "use euros", "don't touch auth", "w
 
 - **Diagnose**: phrase the repeated rule as one clear statement; check whether it's written somewhere the agent doesn't load.
 - **Fix**: apply it to the current work.
-- **Upgrade**: prefer enforcement over prose, because a check never forgets: a lint rule, type, test, pre-commit hook or CI check (a recurring bug gets a regression test). Otherwise write it into the project instructions (AGENTS.md / CLAUDE.md), short and specific. Log nontrivial decisions with their reasoning (ADRs). Prune stale rules so the important ones don't drown.
+- **Upgrade**: prefer deterministic enforcement over prose: a lint rule, type, test, pre-commit hook or CI check (a recurring bug gets a regression test). Otherwise write it into the project instructions (AGENTS.md / CLAUDE.md), short and specific. Log nontrivial decisions with their reasoning (ADRs). Prune stale rules so the important ones don't drown, and so the instructions don't feed a Token Dragon.
 
 ## Ask the user
 

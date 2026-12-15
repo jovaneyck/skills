@@ -19,11 +19,11 @@ Things that used to feel instant become noticeably slow, often creeping in as da
 
 - **Diagnose**: measure before changing anything (profiler, devtools, query logs) with realistic data volumes. Usual suspects: N+1 queries, missing indexes, no pagination, oversized bundles.
 - **Fix**: fix the measured bottleneck, then measure again.
-- **Upgrade**: record a speed baseline; add performance budgets to CI (Lighthouse CI, load tests). Once live, recommend monitoring and alerts to the user; don't set them up without their approval.
+- **Upgrade**: record a speed baseline; add performance budgets (Lighthouse, load tests).
 
 ## Ask the user
 
-Which actions must feel fast, and what's fast enough?
+Which actions must feel fast, and what does "fast enough" mean?
 
 ## Proof of victory
 

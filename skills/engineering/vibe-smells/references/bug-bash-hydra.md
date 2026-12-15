@@ -6,7 +6,7 @@
 
 ## Recognize it
 
-In a habit tracker: fix the reminders, the streak breaks. Fix the streak, the weekly stats go wrong. Fix the stats, reminders fire twice.
+e.g. a habit tracker: fix the reminders, the streak breaks. Fix the streak, the weekly stats go wrong. Fix the stats, reminders fire twice.
 
 - User says: "now something else broke", "this is the third time".
 - You notice: you're fixing a bug from your own previous fix; the same files keep flip-flopping.

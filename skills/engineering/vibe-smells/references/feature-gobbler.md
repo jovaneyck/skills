@@ -19,7 +19,7 @@ A new feature lands and an existing one disappears or breaks. Example: we add da
 
 - **Diagnose**: find the change that dropped it (`git log -p`, `git bisect`) and why (overwritten file, clobbered shared state, replaced instead of extended).
 - **Fix**: restore it so old and new features work together.
-- **Upgrade**: add high-level regression tests (end-to-end) for key user journeys; keep a feature inventory in the project instructions; run the full suite in CI; never weaken a test without the user's approval.
+- **Upgrade**: add high-level regression tests (end-to-end) for key user journeys, the test suite *is* the feature inventory; run the full suite in CI; never weaken a test without the user's approval.
 
 ## Ask the user
 

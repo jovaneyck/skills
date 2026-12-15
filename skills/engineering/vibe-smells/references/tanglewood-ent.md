@@ -17,7 +17,7 @@ The *shape* of a change is surprising: "rename this label" touches 40 files. A n
 
 ## Defeat it
 
-- **Diagnose**: compare request size with change size; visualize what's connected (dependency graph, before/after C4 diagram) and show the user a simple version. Usual causes: duplicated knowledge, god classes, leaky layers, code organized by technical layer instead of by feature.
+- **Diagnose**: compare request size with change size; visualize what's connected (dependency graph, before/after diagram) and show the user a simple version. Usual causes: duplicated knowledge, god classes, leaky layers, code organized by technical layer instead of by feature.
 - **Fix**: make the change easy first, then make the easy change.
 - **Upgrade**: introduce a single source of truth for duplicated knowledge; modularize by feature (vertical slices); encapsulate what varies; split god classes; refactor in small steps behind regression tests; document module boundaries in the project instructions.
 

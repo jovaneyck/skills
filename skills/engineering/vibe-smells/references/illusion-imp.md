@@ -17,9 +17,9 @@
 
 ## Defeat it
 
-- **Diagnose**: run the real flow end to end and find what's missing (unconnected UI, stubbed backend, missing migration).
+- **Diagnose**: run the real flow end to end and find what's missing (unconnected UI, stubbed backend, missing migration). If you cannot run end to end, suggest what extra tools might help you achieve that.
 - **Fix**: make it actually work.
-- **Upgrade**: require evidence in every final summary (screenshot or recording of the running app, e.g. via Playwright, plus test output); add end-to-end tests with minimal mocking; only report done on green CI; document this in the project instructions.
+- **Upgrade**: turn the proof into a repeatable check: end-to-end tests with minimal mocking, plus a scripted screenshot or recording of the running app (e.g. via Playwright) that runs in CI; only report done on green CI. Require that evidence in every final summary, and document this in the project instructions.
 
 ## Ask the user
 
@@ -27,4 +27,4 @@ What would convince them it works?
 
 ## Proof of victory
 
-The user has seen it working, in the app or in a recording.
+The user has seen it working, in the app or in a recording, and a check that runs again on the next change proves the same flow.
